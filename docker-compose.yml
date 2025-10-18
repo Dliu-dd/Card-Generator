@@ -1,0 +1,23 @@
+version: '3'
+services:
+    card_generator:
+        container_name: card_generator
+        build:
+            context: ./Card_Generator
+        ports:
+            - 13370:80
+        environment:
+            - BOT_HOST=card_generator_bot
+            - BOT_PORT=12345
+            - SERVER=http://card_generator
+
+    card_generator_bot:
+        container_name: card_generator_bot
+        build:
+            context: ./Card_Generator_Bot
+        environment:
+            - PORT=12345
+            - REPORT_HOST=card_generator
+            - SITE=http://card_generator
+            - ADMIN_EMAIL=adm1n@admin.com
+            - ADMIN_PASSWORD=hsAIkYQzj9uSgbfcralDQfYypCrdmLRk
